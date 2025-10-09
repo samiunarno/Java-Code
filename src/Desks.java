@@ -1,6 +1,6 @@
 public class Desks {
-    private String color;
-    private float height;
+    private String color; //have to declare the colour
+    private float height; //the variable is used to state how height the desk is 
     private float weight;
     private int deskNum;
 
