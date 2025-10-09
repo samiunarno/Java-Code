@@ -78,6 +78,39 @@ public class DeskApp {
         }
     }
 
+    // Helper method to validate the color input
+    public static String validateColor(String color) {
+        // Valid colors list
+        String[] validColors = {"Brown", "White", "Oak", "Black"};
+        for (String validColor : validColors) {
+            if (validColor.equalsIgnoreCase(color)) {
+                return validColor;
+            }
+        }
+        // If color is invalid, return "Unknown"
+        return "Unknown";
+    }
+
+    // Helper method to validate the height input
+    public static int validateHeight(int height) {
+        if (height >= 60 && height <= 100) {
+            return height;
+        } else {
+            System.out.println("Invalid height! Height should be between 60 and 100 cm. Setting to default (75 cm).");
+            return 75; // Default height
+        }
+    }
+
+    // Helper method to validate the weight input
+    public static float validateWeight(float weight) {
+        if (weight >= 5 && weight <= 50) {
+            return weight;
+        } else {
+            System.out.println("Invalid weight! Weight should be between 5 and 50 kg. Setting to default (15.5 kg).");
+            return 15.5f; // Default weight
+        }
+    }
+
     // Main method to test the Desk creation and DeskManager functionality
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in); // Scanner for user input
@@ -94,12 +127,15 @@ public class DeskApp {
             // Get user input for desk color, height, and weight
             System.out.print("Enter color: ");
             String color = scanner.nextLine();
+            color = validateColor(color); // Validate the color input
 
             System.out.print("Enter height (in cm): ");
             int height = scanner.nextInt();
+            height = validateHeight(height); // Validate the height input
 
             System.out.print("Enter weight (in kg): ");
             float weight = scanner.nextFloat();
+            weight = validateWeight(weight); // Validate the weight input
             scanner.nextLine(); // Consume newline character after reading float
 
             // Create the desk using the manager
