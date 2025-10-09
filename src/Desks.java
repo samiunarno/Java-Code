@@ -60,16 +60,4 @@ public class Desks {
         return "The Desk Information: Color=" + color + ", Height=" + height + 
                "m, Weight=" + weight + "kg, Desk Number=" + deskNum;
     }
-
-    // Added main method for testing
-    public static void main(String[] args) {
-        Desks desk1 = new Desks();
-        
-        desk1.setHeight(1.2f);
-        desk1.setColor("Blue");
-        desk1.setWeight(15.5f);
-        
-        System.out.println(desk1.reportResult());
-        desk1.carryBag(0.3f, 0.2f, 0.4f);
-    }
 }
